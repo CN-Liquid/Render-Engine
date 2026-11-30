@@ -25,8 +25,9 @@ private:
 public:
     glm::vec3 position = glm::vec3(0.0f);
     glm::vec3 scale = glm::vec3(1.0f);
-    glm::vec3 axis = glm::vec3(0.0f, 0.0f, 1.0f);
-    float rotation = 0.0f;
+    float x_rot = 0.0f;
+    float y_rot = 0.0f;
+    float z_rot = 0.0f;
     void draw(Shader &shader);
     void loadModel(std::string directory);
     void updateModel();

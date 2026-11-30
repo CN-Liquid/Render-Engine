@@ -144,8 +144,9 @@ void Model::updateModel(){
     {
         m_meshes.at(i).position = position;
         m_meshes.at(i).scale = scale;
-        m_meshes.at(i).rotation=rotation;
-        m_meshes.at(i).axis = axis;
+        m_meshes.at(i).x_rot = x_rot;
+        m_meshes.at(i).y_rot = y_rot;
+        m_meshes.at(i).z_rot = z_rot;
 
         m_meshes.at(i).updateModel();
     }

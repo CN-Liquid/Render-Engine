@@ -1,4 +1,8 @@
 #include "Mesh.hpp"
+#include <glm/ext/matrix_transform.hpp>
+#include <glm/ext/quaternion_trigonometric.hpp>
+#include <glm/fwd.hpp>
+#include <glm/gtc/quaternion.hpp>
 #include <iostream>
 #include <cmath>
 #include "Error.hpp"
@@ -118,7 +122,19 @@ void Mesh::unbind() const
 
 void Mesh::updateModel()
 {
-    model = glm::translate(glm::mat4(1.0f), position) * glm::rotate(glm::mat4(1.0f), glm::radians(rotation), axis) * glm::scale(glm::mat4(1.0f), scale);
+    glm::quat qx = glm::angleAxis(x_rot, glm::vec3(1.0f,0.0f,0.0f));
+    glm::quat qy = glm::angleAxis(y_rot, glm::vec3(0.0f,1.0f,0.0f));
+    glm::quat qz = glm::angleAxis(z_rot, glm::vec3(0.0f,0.0f,1.0f));
+
+    glm::quat q = glm::normalize(qz * qy * qx);
+
+    glm::mat4 rotation = glm::mat4_cast(q);
+
+    glm::mat4 scaling = glm::scale(glm::mat4(1.0f), scale);
+
+    glm::mat4 tranlation = glm::translate(glm::mat4(1.0f),position);
+
+    model =  tranlation * rotation *scaling;
 }
 
 void Mesh::draw(Shader &shader) const
