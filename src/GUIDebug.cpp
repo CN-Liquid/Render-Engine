@@ -96,6 +96,32 @@ m_models.at(selectedModel).updateModel();
     }
   }
 
+  static float xR = 0.0f;
+  static float yR = 0.0f;
+  static float zR = 0.0f;
+
+  if (ImGui::DragFloat("X_rot", &xR, 0.1f)) {
+    if (m_models.size() != 0) {
+        m_models.at(selectedModel).x_rot = xR;
+      m_models.at(selectedModel).updateModel();
+    }
+  }
+  ImGui::SameLine(0.0f, 20.0f);
+  if (ImGui::DragFloat("Y_rot", &yR, 0.1f)) {
+    if (m_models.size() != 0) {
+        m_models.at(selectedModel).y_rot = yR;
+      m_models.at(selectedModel).updateModel();
+m_models.at(selectedModel).updateModel();
+    }
+  }
+  ImGui::SameLine(0.0f, 20.0f);
+  if (ImGui::DragFloat("Z_rot", &zR, 0.1f)) {
+    if (m_models.size() != 0) {
+        m_models.at(selectedModel).z_rot = zR;
+      m_models.at(selectedModel).updateModel();
+ m_models.at(selectedModel).updateModel();
+    }
+  }
 
 
    if (ImGui::BeginListBox("Objects")) {
@@ -106,6 +132,10 @@ m_models.at(selectedModel).updateModel();
         x = m_models.at(selectedModel).position.x;
         y = m_models.at(selectedModel).position.y;
         z = m_models.at(selectedModel).position.z;
+
+        xR = m_models.at(selectedModel).x_rot;
+        yR = m_models.at(selectedModel).y_rot;
+        zR = m_models.at(selectedModel).z_rot;
 
       }
 

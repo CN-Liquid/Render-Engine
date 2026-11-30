@@ -5,6 +5,7 @@
 #include "imgui_impl_opengl3.h"
 #include "Shapes.hpp"
 #include "Error.hpp"
+#include <glm/trigonometric.hpp>
 
 float yaw = -90.0f, pitch = 0.0f;
 float lastX = 400, lastY = 400;
@@ -30,8 +31,7 @@ MyApp::MyApp()
   m_terrain.computeNormals();
   m_terrain.setMaterial(glm::vec3(m_ambientLight), glm::vec3(0.9f),
                         glm::vec3(0.0f), 1.0f);
-  m_terrain.rotation = -90.0f;
-  m_terrain.axis = glm::vec3(1.0f, 0.0f, 0.0f);
+  m_terrain.x_rot = glm::radians(-90.0f);
   m_terrain.updateModel();
   m_terrain.uploadGPU();
 
